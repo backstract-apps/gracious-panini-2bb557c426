@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: gracious-panini-2bb557c426-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-a01518-coll-371479eb709d4e8e92fab2ffb0ab2d9f/ # e.g. /infallible-naveen-... gracious-panini-2bb557c426/
+  scaleTargetRef:
+    name: gracious-panini-2bb557c426-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: gracious-panini-2bb557c426-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

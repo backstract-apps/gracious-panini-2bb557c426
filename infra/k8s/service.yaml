@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gracious-panini-2bb557c426-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: gracious-panini-2bb557c426
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
